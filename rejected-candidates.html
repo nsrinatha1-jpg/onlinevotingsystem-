@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rejected Candidates</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f5f5f5;
+text-align:center;
+}
+
+.card{
+width:400px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* ✅ NEW: IMAGE STYLE */
+.card img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+</style>
+
+</head>
+
+<body onload="loadRejected()">
+
+<h2>Rejected Candidates</h2>
+
+<div id="list"></div>
+
+<script>
+
+function loadRejected(){
+
+let data = JSON.parse(localStorage.getItem("rejectedCandidates")) || [];
+
+let html = "";
+
+data.forEach(c=>{
+html += `
+<div class="card">
+
+<!-- ✅ SHOW PHOTO -->
+<img src="${c.photo || 'https://via.placeholder.com/100'}">
+
+<h3>${c.name}</h3>
+<p>Age: ${c.age}</p>
+<p>Address: ${c.address}</p>
+<p>Qualification: ${c.qualification}</p>
+<p>Symbol: ${c.symbol}</p>
+
+</div>
+`;
+});
+
+document.getElementById("list").innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Voter Login</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(to right,#f8fcfa,#e6f2e6);
+text-align:center;
+}
+
+h1{
+padding:20px;
+color:white;
+background:#2e8b57;
+}
+
+.box{
+background:white;
+width:450px;
+margin:80px auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+width:100%;
+height:40px;
+padding:8px;
+font-size:16px;
+margin-bottom:20px;
+}
+
+button{
+padding:10px 30px;
+background:#4da6ff;
+border:none;
+color:white;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Enter Aadhaar or Voter ID</h1>
+
+<div class="box">
+
+<input type="text" id="voterid"
+placeholder="Enter ID">
+
+<button onclick="voterLogin()">Login</button>
+
+</div>
+
+<button onclick="openResultPage()">View Results</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>

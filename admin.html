@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Control Panel</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(90deg,#f7fafb,#f7fafb);
+text-align:center;
+}
+
+.title{
+margin-top:40px;
+font-size:32px;
+font-weight:bold;
+}
+
+.center-box{
+margin-top:120px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
+.big-btn{
+color:white;
+width:280px;
+height:60px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.blue{ background:#2a7be4; }
+.green{ background:#2e7d32; }
+.red{ background:#c62828; }
+.orange{ background:#ff9800; }
+
+.big-btn:hover{
+opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 class="title">Admin Control Panel</h1>
+
+<div class="center-box">
+
+<button class="big-btn blue"
+onclick="location.href='candidate-register.html'">
+Register Candidate
+</button>
+
+<button class="big-btn green"
+onclick="viewApproved()">
+View Approved Candidates
+</button>
+
+<button class="big-btn red"
+onclick="viewRejected()">
+View Rejected Candidates
+</button>
+
+<button class="big-btn orange"
+onclick="startVoting()">
+Start Voting
+</button>
+
+
+<button class="small-btn"
+style="display:none;"
+onclick="resetElectionConfirm()">
+Reset Election
+</button>
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

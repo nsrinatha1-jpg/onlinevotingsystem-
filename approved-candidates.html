@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Approved Candidates</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(to right,#ebefed,#e6f2e6);
+}
+
+h1{
+text-align:center;
+padding:20px;
+}
+
+#list{
+width:80%;
+margin:auto;
+}
+
+.card{
+display:flex;
+align-items:center;
+background:white;
+margin:25px 0;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-right:20px;
+}
+
+.details{
+flex:1;
+}
+
+button{
+display:block;
+margin:30px auto;
+padding:12px 25px;
+background:#4da6ff;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+
+<body onload="loadApproved()">
+
+<h1>Approved Candidates</h1>
+
+<div id="list"></div>
+
+
+<script src="script.js"></script>
+
+<script>
+
+function loadApproved(){
+
+let candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+
+let html="";
+
+candidates.forEach((c)=>{
+
+if(c.approved){
+
+html+=`
+<div class="card">
+
+<img src="${c.photo || 'https://via.placeholder.com/120'}">
+
+<div class="details">
+
+<h2>${c.name}</h2>
+
+<p><b>Age:</b> ${c.age}</p>
+
+<p><b>Address:</b> ${c.address}</p>
+
+<p><b>Qualification:</b> ${c.qualification}</p>
+
+<p><b>Symbol:</b> ${c.symbol}</p>
+
+</div>
+
+</div>
+`;
+
+}
+
+});
+
+document.getElementById("list").innerHTML = html;
+
+}
+
+</script>
+
+</body>
+
+</html>

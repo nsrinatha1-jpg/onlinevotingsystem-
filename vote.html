@@ -1,0 +1,108 @@
+<!DOCTYPE html><html>
+<head>
+<title>Vote Your Candidate</title><style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(to right,#f7f8f8,#81c9f0);
+}
+
+h1{
+text-align:center;
+padding:20px;
+color:rgb(7, 2, 2);
+}
+
+.container{
+width:85%;
+margin:auto;
+}
+
+.card{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:white;
+padding:20px;
+margin:25px 0;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.photo{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+margin-right:20px;
+}
+
+.details{
+flex:1;
+}
+
+.details h2{
+margin:0;
+}
+
+.voteBtn{
+background:#2d8cff;
+border:none;
+color:white;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.voteBtn:hover{
+background:#1a6fd8;
+}
+
+</style></head><body onload="loadCandidates()"><h1>Vote Your Candidate</h1><div class="container" id="candidateList"></div><script src="script.js"></script><script>
+
+function loadCandidates(){
+
+let candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+
+let html="";
+
+candidates.forEach((c,i)=>{
+
+if(c.approved){
+
+html += `
+
+<div class="card">
+
+<img src="${c.photo}" class="photo">
+
+<div class="details">
+
+<h2>${c.name}</h2>
+
+<p><b>Age:</b> ${c.age}</p>
+
+<p><b>Qualification:</b> ${c.qualification}</p>
+
+<p><b>Symbol:</b> ${c.symbol}</p>
+
+</div>
+
+<button class="voteBtn" onclick="vote(${i})">Vote</button>
+
+</div>
+
+`;
+
+}
+
+});
+
+document.getElementById("candidateList").innerHTML = html;
+
+}
+
+</script></body>
+</html>
